@@ -1,0 +1,25 @@
+{% if block.settings.enabled %}
+<div id="proofpulse-widget"
+     data-product-id="{{ product.id }}"
+     data-shop="{{ shop.permanent_domain }}">
+</div>
+
+<script src="{{ 'widget.js' | asset_url }}" defer></script>
+<link rel="stylesheet" href="{{ 'widget.css' | asset_url }}">
+{% endif %}
+
+{% schema %}
+{
+  "name": "ProofPulse Counter",
+  "target": "section",
+  "templates": ["product"],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Widget",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

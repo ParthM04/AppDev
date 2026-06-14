@@ -5,12 +5,9 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
-// enough when changing adapters.
-// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
 datasource db {
   provider = "sqlite"
-  url      = "file:dev.sqlite"
+  url      = "file:./dev.db"
 }
 
 model Session {
@@ -31,4 +28,39 @@ model Session {
   emailVerified       Boolean?  @default(false)
   refreshToken        String?
   refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id          String   @id @default(cuid())
+  shopDomain  String   @unique
+  createdAt   DateTime @default(now())
+}
+
+model ProductPurchaseCount {
+  id            String   @id @default(cuid())
+  shopDomain    String
+  productId     String
+  totalCount    Int      @default(0)
+  count24h      Int      @default(0)
+  count7d       Int      @default(0)
+  count30d      Int      @default(0)
+  updatedAt     DateTime @updatedAt
+
+  @@unique([shopDomain, productId])
+}
+
+model WidgetSettings {
+  id              String   @id @default(cuid())
+  shopDomain      String   @unique
+  enabled         Boolean  @default(true)
+  displayStyle    String   @default("🔥 {count} people purchased this product")
+  timeRange       String   @default("all-time") // "24h", "7d", "30d", "all-time"
+  minThreshold    Int      @default(0)
+  fontSize        String   @default("14px")
+  color           String   @default("#1a1a1a")
+  backgroundColor String   @default("#ffffff")
+  borderRadius    String   @default("8px")
+  icon            String   @default("🔥")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }

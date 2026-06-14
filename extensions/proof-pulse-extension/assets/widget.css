@@ -1,0 +1,32 @@
+.proofpulse-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: proofpulse-fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.proofpulse-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.proofpulse-text {
+  line-height: 1.4;
+}
+
+@keyframes proofpulse-fade-in-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

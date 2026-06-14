@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { vitePlugin as remix } from "@remix-run/dev";
 import { installGlobals } from "@remix-run/node";
 import { defineConfig, type UserConfig } from "vite";
@@ -32,7 +33,6 @@ if (host === "localhost") {
   hmrConfig = {
     protocol: "wss",
     host: host,
-    port: parseInt(process.env.FRONTEND_PORT!) || 8002,
     clientPort: 443,
   };
 }
@@ -64,10 +64,24 @@ export default defineConfig({
     }),
     tsconfigPaths(),
   ],
+  esbuild: {
+    target: "esnext",
+  },
   build: {
+    target: "esnext",
     assetsInlineLimit: 0,
   },
+  ssr: {
+    noExternal: ["@shopify/polaris", "@shopify/shopify-app-remix", "@shopify/app-bridge-react"],
+  },
   optimizeDeps: {
-    include: ["@shopify/app-bridge-react", "@shopify/polaris"],
+    include: [
+      "@shopify/app-bridge-react",
+      "@shopify/polaris"
+    ],
+    exclude: ["@shopify/shopify-app-remix"],
+    esbuildOptions: {
+      target: "esnext",
+    },
   },
 }) satisfies UserConfig;

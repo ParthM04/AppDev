@@ -1,0 +1,12 @@
+<div id="proofpulse-widget-embed" data-shop="{{ shop.permanent_domain }}"></div>
+
+<script src="{{ 'widget_embed.js' | asset_url }}" defer></script>
+<link rel="stylesheet" href="{{ 'widget_embed.css' | asset_url }}">
+
+{% schema %}
+{
+  "name": "ProofPulse Embed",
+  "target": "body",
+  "settings": []
+}
+{% endschema %}
